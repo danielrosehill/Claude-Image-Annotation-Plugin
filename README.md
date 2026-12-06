@@ -49,7 +49,7 @@ Upgrading from `image-annotation`: uninstall it and install `screenshotting`. Sk
 
 ## Complementary plugins
 
-- [`obfuscation-tools`](https://github.com/danielrosehill/Obfuscation-Tools): Obfuscate logs, bug reports and sensitive documents: swap identifying details for plausible stand-ins at a chosen…
+- [`privacy`](https://github.com/danielrosehill/Obfuscation-Tools): Obfuscate logs, bug reports and sensitive documents: swap identifying details for plausible stand-ins at a chosen…
 
 ## License
 
