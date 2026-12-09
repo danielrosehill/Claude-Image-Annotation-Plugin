@@ -42,7 +42,9 @@ TOOLS=(
   "cwebp|webp|libwebp-tools|libwebp|core|WebP conversion"
 )
 case "$DESKTOP" in
-  *KDE*) TOOLS+=("spectacle|kde-spectacle|spectacle|spectacle|core|active-window capture") ;;
+  *KDE*) TOOLS+=("spectacle|kde-spectacle|spectacle|spectacle|core|active-window capture"
+                 "dbus|python3-dbus|python3-dbus|python-dbus|core|background window capture (kwin-window-shot.py)"
+                 "qdbus6|qt6-tools-dev-tools|qt6-qttools|qt6-tools|core|window list for background capture") ;;
   *GNOME*) TOOLS+=("gnome-screenshot|gnome-screenshot|gnome-screenshot|gnome-screenshot|core|active-window capture") ;;
   *sway*|*Hyprland*|*wlroots*)
     TOOLS+=("grim|grim|grim|grim|core|Wayland capture" "slurp|slurp|slurp|slurp|core|Wayland region selection") ;;
@@ -55,7 +57,9 @@ fi
 TOOLS+=("ksnip|ksnip|ksnip|ksnip|optional|GUI editor for annotating existing images")
 
 present() {
-  if [[ "$1" == PIL ]]; then python3 -c 'import PIL' 2>/dev/null; else have "$1"; fi
+  if [[ "$1" == PIL ]]; then python3 -c 'import PIL' 2>/dev/null
+  elif [[ "$1" == dbus ]]; then python3 -c 'import dbus' 2>/dev/null
+  else have "$1"; fi
 }
 
 echo "system: ${ID:-unknown} ($PM), desktop $DESKTOP, session $SESSION"

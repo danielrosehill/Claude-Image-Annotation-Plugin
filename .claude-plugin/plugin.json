@@ -1,6 +1,6 @@
 {
   "name": "screenshotting",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Linux screenshots from the CLI: capture, annotate, OCR, scan for PII and secrets, then redact or spoof live pages with stand-in data.",
   "author": {
     "name": "Daniel Rosehill",

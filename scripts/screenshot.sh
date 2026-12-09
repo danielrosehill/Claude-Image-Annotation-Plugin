@@ -7,6 +7,8 @@
 #   annotate         drag a selection, draw on it in Flameshot's toolbar, confirm
 #   geom:WxH+X+Y     fixed rectangle, no interaction
 #   window           active window (Flameshot cannot do this: uses Spectacle or gnome-screenshot)
+#   window:<match>   one named window, in the background: no focus or raise needed, works when covered
+#                    (KDE Plasma Wayland only; kwin-window-shot.py, matches class or caption; window:list lists them)
 #   delay:N          wait N seconds, then capture the whole desktop
 # Environment:
 #   SCREENSHOT_BACKEND=flameshot|spectacle|grim|gnome-screenshot forces a backend
@@ -33,6 +35,19 @@ DESKTOP="${XDG_CURRENT_DESKTOP:-}"
 SESSION="${XDG_SESSION_TYPE:-}"
 DELAY="${SCREENSHOT_DELAY:-0}"
 GEOM=""
+
+if [[ "$MODE" == window:* ]]; then
+  MATCH="${MODE#window:}"
+  HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  if [[ "$MATCH" == list ]]; then exec python3 "$HERE/kwin-window-shot.py" --list; fi
+  [[ "$DELAY" != 0 ]] && sleep "$DELAY"
+  python3 "$HERE/kwin-window-shot.py" "$MATCH" "$OUT" >/dev/null || exit 2
+  [[ -s "$OUT" ]] || exit 2
+  if [[ $CLIPBOARD == 1 ]]; then
+    if command -v wl-copy >/dev/null; then wl-copy --type image/png < "$OUT"; elif command -v xclip >/dev/null; then xclip -selection clipboard -t image/png -i "$OUT"; fi
+  fi
+  echo "$OUT"; exit 0
+fi
 
 case "$MODE" in
   delay:*) DELAY="${MODE#delay:}"; MODE=full ;;

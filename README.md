@@ -8,7 +8,7 @@ Designed for Ubuntu and other Linux desktops, on X11 and Wayland.
 
 | Skill | What it does |
 |---|---|
-| `screenshot` | Full screen, monitor, select area, fixed rectangle, active window, delayed; optional clipboard copy |
+| `screenshot` | One named window in the background (no focus; KDE Wayland), full screen, monitor, select area, fixed rectangle, active window, delayed; optional clipboard copy |
 | `annotate` | Arrows, boxes, text, highlights and numbered markers via JSON spec, or a GUI editor |
 | `capture-and-annotate` | Capture and annotate in one step |
 | `ocr-screenshot` | Extract text with Claude's vision, Tesseract, or any local OCR command |
@@ -28,6 +28,7 @@ Source images are never modified. Output goes to `<dir>/annotated/`, `<dir>/reda
 | Capability | Default | Alternatives |
 |---|---|---|
 | Capture | Flameshot | Spectacle, grim + slurp, gnome-screenshot |
+| One window, in the background | KWin `ScreenShot2.CaptureWindow` (`scripts/kwin-window-shot.py`, KDE Wayland) | none: Spectacle needs the window focused |
 | Active-window capture | Spectacle | gnome-screenshot (Flameshot has no window mode) |
 | Annotation, scripted | Pillow (`scripts/annotate.py`) | |
 | Annotation, by hand | Flameshot at capture time | satty, swappy, ksnip for existing images |
